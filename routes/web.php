@@ -18,16 +18,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/make-admin', function() {
-    $user = auth()->user();
-    if ($user) {
-        $user->role = 'admin';
-        $user->save();
-        return 'You are now an admin! <a href="/dashboard">Go to dashboard</a>';
-    }
-    return 'Please login first! <a href="/login">Login</a>';
-})->middleware('auth');
-
 // Admin Routes - Protected by admin middleware
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('users', UserController::class);
